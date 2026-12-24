@@ -3,7 +3,7 @@
 Written before the analysis, so the results can prove it wrong.
 
 **Project:** an unannounced auto-battler I'm designing.
-**Evidence level:** design-time models on invented units. No live player data.
+**Evidence level:** design-time models. The analysis uses invented units, plus one anonymized chart of the real roster. No live player data.
 
 ## Big question
 **Which balance problems does a stat-sheet outlier check miss, and what check catches them?**
@@ -57,3 +57,129 @@ The case study ends with a short measurement plan: which events to record, which
 | `data/` | The invented roster |
 | `docs/` | This plan and the CV summary |
 | `tools/` | The secrecy check |
+
+## Additions
+**1. Exact limits, set before the first run.** The method above says "much more" and "nearly all the time". In numbers:
+
+| Rule | Limit |
+|---|---|
+| Stat screen: gap to the median of the other units in the role | more than 15% |
+| Kit screen, pairs: gain of two effects together beyond the sum of their separate gains, in the whole fight or its best 5 seconds | more than 10% of the unit's output without a kit |
+| Kit screen, coverage: average share of the enemy team held under one effect | more than 75% |
+
+**2. The real roster was checked first.** The chart in `charts/real_roster_gaps.png` existed before the invented roster. It shaped the first expectation, so that expectation is not independent of it. The spread of the invented stats is set so that the stat screen flags about as many units as it did on the real roster (6 of 32).
+
+**3. A third tool, the rules check.** Added after the first run, which confirmed that P4 and P5 slip past both screens.
+
+**4. A private test on real kits.** Designed before it was run. See below.
+
+## How the tools work
+"Stat check" and "kit check" are the stat screen and the kit screen from the method.
+
+### What the 1,000 rosters are for
+They test the tools, not the game. It is like testing a smoke detector: light small fires on purpose and count how often the alarm rings.
+
+- A script invents each roster: 24 units, 4 per role. Each unit gets 100 stat points, split at random with a lean towards its role, and 2 or 3 random effects that suit the role.
+- Five units get one planted problem each, P1 to P5. The other 19 are healthy.
+- One roster could give a good result by chance. With 1,000, "90%" means the tool caught that problem in 90% of the rosters.
+
+They are only loosely related to the real roster:
+
+| | Real roster | Invented rosters |
+|---|---|---|
+| Units flagged by the stat check | 6 of 32 (19%) | 19% on average, matched on purpose |
+| Roles | 6 | The same 6 |
+| Types of problem | 5 audit fixes | The same 5 types, roughly similar strength |
+| Size | 33 units | 24 units |
+| Stats and kits | Designed one by one | Random and much simpler |
+
+So the 1,000 rosters say how the tools behave. They say nothing about whether the real roster is healthy.
+
+### Stat check: is this score unusual for the role?
+1. Effective health = health × (1 + armor ÷ 50)
+2. Damage per second = attack × attacks per second
+3. Score = √(effective health × damage per second)
+4. Flag the unit if its score is more than 15% from the median of the other units in its role.
+
+Example, U07 in `data/roster.csv`: effective health 2,328 and damage per second 112.5 give a score of 512. The other three units in its role have a median of 497. The gap is +3%, so it is not flagged, although its kit is broken.
+
+### Kit check: do the effects do something unexpected?
+It simulates a 60-second fight and runs two tests. Failing one is enough for a flag.
+
+**Test A, pairs.** Do two effects give more together than their separate gains? U07 in its best 5 seconds:
+
+| Effects on | Output per second | Gain |
+|---|---|---|
+| None | 112.5 | |
+| Bonus 1 | 176.1 | +63.6 |
+| Bonus 2 | 142.9 | +30.4 |
+| Both, if they added | 206.5 | +94.0 |
+| Both, simulated | 223.7 | +111.2 |
+
+The extra 17.2 is 15% of 112.5. The limit is 10%, so U07 is flagged.
+
+**Test B, coverage.** Does one effect hold most of the enemy team most of the time? U24 reaches one more enemy every 4.5 seconds and never ends. It covers 85% of the enemy team on average. The limit is 75%, so U24 is flagged.
+
+### Rules check: is a required rule missing?
+P4 and P5 have normal numbers. What is broken is a rule, so no limit on a number can find them. Every effect fills in a short form, and a script fails if an answer breaks a rule:
+
+| Question | Rule |
+|---|---|
+| How many objects can exist at once? | At most 2 |
+| What can the enemy do against it? | Every object and every effect on enemies needs an answer |
+| Does it follow the shared control limits? | Every control effect must |
+
+It checks what is written, not whether it is true. If the form says "can be attacked" but no unit ever targets the object, the check passes. A high score on invented units means little, because the script that plants the problem also fills in the form.
+
+### The toolset
+| Tool | Question | What it misses |
+|---|---|---|
+| Stat check | Is a number strange? | Ignores kits |
+| Kit check | Do effects combine strangely? | Ignores rules, and flags some normal combinations |
+| Rules check | Is a rule missing? | Believes what is written |
+| Designer review and playtests | Does it work in play? | Takes time, and needs players |
+
+## Private test on real kits
+The invented problems were planted by the person who built the tools. This test uses problems nobody planted: the audited units of the real roster, with their kits as they were just before the audit.
+
+**Units:** the 5 audited units, plus 5 units the audit left alone. Each comparison unit is drawn at random from the same role as an audited one.
+
+**Method, fixed before running:**
+- Max level, highest skill levels, no equipment. One branch of the kit per unit: the first, or the one the audit changed.
+- Skills are used whenever ready. Resource costs are ignored. An area effect hits 2 enemies, a team effect reaches 4 allies.
+- The limits stay the same: 10% for pairs, 75% for coverage.
+- If a unit has no basic damage, the pair test uses the median of its role instead.
+- Audited units are checked twice, before and after the fix.
+
+**What I expect:** the kit check flags the 3 audited units with number problems before the fix and not after. The rules check flags the other 2. At most 1 of the 5 comparison units is flagged.
+
+**Limits:** ten units is a small test. The kits are simplified by hand, knowing which units were broken. Only totals are published. Kits, codes and names stay private.
+
+## Results so far
+
+### Invented rosters (1,000)
+| Tool | P1 | P2 | P3 | P4 | P5 | Healthy units flagged |
+|---|---|---|---|---|---|---|
+| Stat check | 10% | 14% | 17% | 17% | 22% | 19% |
+| Kit check | 90% | 100% | 100% | 2% | 0% | 8% |
+| Rules check | 0% | 0% | 100% | 100% | 100% | 0% |
+
+The rules check also finds P3, because an effect nobody can remove has no counter. Its scores of 100% and 0% come from forms filled in by the same script that plants the problems.
+
+### Private test on real kits
+| Test | Audited, before the fix | Audited, after the fix | Comparison units |
+|---|---|---|---|
+| Kit check, pairs | 4 of 5 flagged | 4 of 5 flagged | 4 of 5 flagged |
+| Kit check, coverage | 1 of 5 flagged | 0 of 5 flagged | 0 of 5 flagged |
+| Rules check | 3 of 5 flagged | 0 of 5 flagged | 1 of 5 flagged |
+
+**The expectation was wrong for the pair test.** It flags real kits whether or not they are broken, and a fix does not clear the flag. Reasons:
+- Real kits are built so that skills support each other. One skill often does nothing without another. The invented kits hardly ever work that way, so 8% false alarms was far too hopeful.
+- In one audited unit the problem needed three effects at once. Testing pairs can't see that.
+
+**The coverage test and the rules check behaved as hoped.** Each flagged problem disappeared after its fix. The rules forms were filled in by someone who knew which units were broken, so this is weak evidence.
+
+**A hint, found after looking:** the size of the pair excess may still be useful. Before the fix, the 4 flagged audited units had a largest excess of 101% to 292%. The comparison units had 0% to 57%. Three of the four stayed above 100% after the fix, so a large excess means "look here first", not "this is broken". This was not planned and needs a test on other units.
+
+**What changes:** the pair test is no longer presented as an alarm. It is a way to decide which kits a designer reviews first.
+"""

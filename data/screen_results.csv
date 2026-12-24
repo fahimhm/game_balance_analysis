@@ -1,0 +1,25 @@
+unit,role,planted_problem,stat_gap,pair_excess,pair,coverage,covering,failed_rules,stat_flag,kit_flag,rules_flag
+U01,Tank,,0.19,0.0,heal+control,0.013,control,,1,0,0
+U02,Tank,,-0.13,0.0,,0.2,attack_cut,,0,0,0
+U03,Tank,P5,0.075,0.0,control+damage,0.03,control,skips the shared limits,0,0,1
+U04,Tank,,-0.069,0.0,,0.17,attack_cut,,0,0,0
+U05,Warrior,,-0.017,0.054,damage+area,0.0,,,0,0,0
+U06,Warrior,,0.017,0.0,damage+damage,0.0,,,0,0,0
+U07,Warrior,P1,0.03,0.153,damage+damage,0.0,,,0,1,0
+U08,Warrior,,-0.166,0.021,damage+speed,0.0,,,1,0,0
+U09,Ranger,,0.018,0.092,area+damage,0.065,attack_cut,,0,0,0
+U10,Ranger,,-0.018,0.073,area+damage,0.0,,,0,0,0
+U11,Ranger,,0.157,0.025,area+speed,0.0,,,1,0,0
+U12,Ranger,,-0.06,0.035,speed+damage,0.067,attack_cut,,0,0,0
+U13,Assassin,,-0.216,0.004,damage+speed,0.018,control,,1,0,0
+U14,Assassin,,-0.211,0.013,speed+damage,0.0,,,1,0,0
+U15,Assassin,,0.373,0.013,speed+damage,0.0,,,1,0,0
+U16,Assassin,,0.267,0.0,,0.028,control,,1,0,0
+U17,Mage,,0.026,0.0,summon+control,0.017,control,,0,0,0
+U18,Mage,P4,0.038,0.0,summon+attack_cut,0.315,attack_cut,too many objects; no counter,0,0,1
+U19,Mage,,-0.026,0.0,attack_cut+area,0.067,attack_cut,,0,0,0
+U20,Mage,,-0.069,0.0,,0.015,control,,0,0,0
+U21,Support,,-0.093,0.0,,0.0,,,0,0,0
+U22,Support,P2,0.033,0.634,heal+copy,0.0,,,0,1,0
+U23,Support,,0.008,0.171,copy+heal,0.027,control,,0,1,0
+U24,Support,P3,-0.008,0.0,,0.85,attack_cut,no counter,0,1,1
