@@ -158,6 +158,11 @@ def main():
         except ValueError:
             unread.append(name)
             continue
+        if path.suffix == ".ipynb":
+            # Encoded pictures are random letters. Treat them as images.
+            text, pictures = re.subn(r'("image/[a-z]+": )"[A-Za-z0-9+/=\\n]*"', r'\1""', text)
+            if pictures:
+                unread.append(name + " (%d pictures inside)" % pictures)
         hits += [(name, "line %d" % n, t, r) for n, t, r in scan(text, blocked, joined, longest, anywhere)]
     history = subprocess.run(["git", "-C", str(args.root), "rev-list", "--all", "--format=%B"],
                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
