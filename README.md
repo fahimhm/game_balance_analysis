@@ -1,6 +1,6 @@
 # A clean stat sheet doesn't mean a fair unit
 
-**A balance case study from an unannounced auto-battler I'm designing.** Reading time: about 5 minutes.
+**A balance case study from an unannounced auto-battler I'm designing.** Reading time: about 7 minutes, or 1 minute for the summary.
 
 **Situation.** My game has 33 units. A common first balance check compares each unit's damage and survivability with others in its role.
 
@@ -24,15 +24,34 @@
 
 ## 1. Base stats: the stat check clears these and nothing else
 
-> - **Most base stats are in line.** 26 of the 32 units I could score are within 15% of their role, including all four scorable units I had fixed.
+> - **Most base stats are in line.** 27 of the 32 units I could score are within 15% of their role, including all four scorable units I had fixed.
 > - **That says nothing about the kit.** Over 1,000 simulated rosters, the check flagged broken units 10–22% of the time and healthy ones 19%.
-> - **Six units are still open.** They are 21–30% away from their role. That may be deliberate or a real problem, and I haven't reviewed them here.
+> - **A flag is a reason to look, not a verdict.** I reviewed six flagged units. Two were real problems, and one was flagged only because of my own mistake.
 
-**Proof: the check flagged six units, and none of them was one I had fixed**
+**Proof 1: the check flags five units, and none of them is one I had fixed**
 
-![Stat score of each unit against its role. Six units are flagged, and none of them is an audited one.](charts/real_roster_gaps.png)
+![Stat score of each unit against its role. Five units are flagged, and none of them is an audited one.](charts/real_roster_gaps.png)
 
-With only four scorable fixes, missing them all could be chance (about 42%). That is why I also ran the simulation.
+With only four scorable fixes, missing them all could be chance (about 49%). That is why I also ran the simulation.
+
+**Proof 2: of six reviewed units, only two were real problems**
+
+I wrote the [verdict rules](docs/analysis-plan.md#review-of-the-six-flagged-units) before the review. A gap was "deliberate" only if an older design note already explained it.
+
+| Unit | Gap in base stats | Gap with the kit | Verdict | Reason |
+|---|---|---|---|---|
+| R01 Assassin | -23% | -35% | **Real problem** | Output is about half that of its peers |
+| R18 Support | +22% | +34% | **Real problem** | Much tougher than its peers |
+| R27 Tank | -24% | -29% | Deliberate | Gives up armor to protect others |
+| R30 Warrior | -30% | +53% | Deliberate | Weak against one target, strong against groups |
+| R15 Ranger | +29%, corrected to +8% | +17% | Deliberate | Sturdy, but pauses to reload |
+| R16 Ranger | -21%, corrected to -19% | +3% | Score is unfair to it | Its attacks hit an area |
+
+- **The two real problems are not fixed yet.** They are next on my list.
+- **I was wrong again.** I expected at least four gaps to close once the kit was counted. Only one did.
+- **The review found a mistake in my score.** It ignored R15's reload pause. The chart above is corrected, so R15 is no longer flagged.
+- **Watch R30 in playtests.** Its +53% assumes nobody interrupts its survival skill. Without that skill, the gap is -3%.
+- **R18 is the least certain verdict.** Its gap depends on which kit branch and which peers I compare. Each unit was compared with only two others.
 
 ## 2. Effects together: the automated test failed, so a designer has to review
 
@@ -101,6 +120,7 @@ The pair and coverage tests together are the "kit check".
 
 ## Limits of this evidence
 
+- **The simulation was tuned to the uncorrected chart.** It flags 19% of healthy units, to match six flagged of 32. After the correction it is five of 32 (16%).
 - **I planted the problems and built the checks.** A high score in simulation partly shows that I agree with myself. The rules check scored 100% there, but the same script filled in its forms.
 - **The pair test may still help to order reviews.** The four broken units it flagged had pair effects of 101–292%, against 0–57% for untouched ones. But three of the four stayed above 100% after their fix. I noticed this only afterwards, so it needs a test on other units.
 
@@ -119,7 +139,7 @@ Telling a 55% win rate from 50% takes about **780 matches** with that unit (5% s
 I used Claude, an AI assistant, throughout. **I set the rules and made the decisions. Claude proposed options, drafted the text and wrote the code.**
 
 - **My rules:** a written plan before the analysis, one topic per branch, and nothing that reveals the game. A script checks every file for private names before each commit.
-- **My decisions:** the topic, publishing the anonymized chart, adding the rules check, and building this page around the failure. In my game's design, notable balance decisions are recorded with their reason and the rejected alternatives.
+- **My decisions:** the topic, publishing the anonymized chart, adding the rules check, the verdict on each flagged unit, and building this page around the failure. In my game's design, notable balance decisions are recorded with their reason and the rejected alternatives.
 - **Where questioning helped:** I asked how 1,000 simulated rosters related to my 33 real units. The answer was "only loosely", and that led to the test that changed the conclusion.
 
 ## Reproduce it
@@ -132,4 +152,4 @@ python3 analysis/stress_test.py       # 1,000 rosters, a few seconds
 python3 analysis/fixes.py             # options before and after
 ```
 
-Or open [the notebook](analysis/case_study.ipynb), which runs all of it. Two inputs can't be reproduced from this repo, because they come from the private game: `data/real_roster_gaps.csv` and `data/private_test_totals.csv`.
+Or open [the notebook](analysis/case_study.ipynb), which runs all of it. Three inputs can't be reproduced from this repo, because they come from the private game: `data/real_roster_gaps.csv`, `data/flagged_review.csv` and `data/private_test_totals.csv`.

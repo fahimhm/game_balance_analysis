@@ -75,6 +75,8 @@ The case study ends with a short measurement plan: which events to record, which
 
 **5. A review of the six flagged units.** The verdict rules were written before the review. See the last section.
 
+**6. A correction (2026-12-24).** The first chart ignored one unit's reload pause. Its gap is +8%, not +29%. Three other units in its role moved by 2 points. The real roster now has 5 flagged units of 32 (16%), not 6. The text above and below keeps the old number, because the simulation was tuned to it.
+
 ## How the tools work
 "Stat check" and "kit check" are the stat screen and the kit screen from the method.
 
@@ -187,7 +189,7 @@ The rules check also finds P3, because an effect nobody can remove has no counte
 """
 
 ## Review of the six flagged units
-**Status: rules written on 2026-12-24. The review has not started.**
+**Status: rules written and committed on 2026-12-24, before the review. Results are at the end of this section.**
 
 The stat check flagged six real units, and the case study leaves them open. This review asks: **is each gap a real balance problem?**
 
@@ -234,3 +236,27 @@ The 15% limit stays the same, whatever the result.
 - The person who encodes the kits knows which units were flagged.
 - Claude proposes each verdict with its evidence. I make the final decision. If I overrule the rules, both the rule's verdict and mine are shown.
 - Only the verdict, the gap with the kit and a general reason are published. Kits and names stay private.
+
+### Results
+| Unit | Gap in the first chart | Corrected gap | Gap with the kit | Verdict |
+|---|---|---|---|---|
+| R01 | -23% | -23% | -35% | Real problem |
+| R15 | +29% | +8% | +17% | Deliberate |
+| R16 | -21% | -19% | +3% | The score is unfair to it |
+| R18 | +22% | +22% | +34% | Real problem |
+| R27 | -24% | -24% | -29% | Deliberate |
+| R30 | -30% | -30% | +53% | Deliberate |
+
+Claude proposed the verdicts and I accepted all six.
+
+| Expectation | Result |
+|---|---|
+| Most gaps close when the kit is counted | **Wrong:** 1 of 6 closed |
+| At least one unit is a real problem | Right: 2 of 6 |
+
+**What to keep in mind:**
+- **R15** follows the rules to "deliberate", but the flag itself came from a mistake in the score.
+- **R30** is at +53% only if nobody interrupts its survival skill. Without that skill it is at -3%.
+- **R01** depends on enemy equipment, and the model has none. Against enemies with three items it is still at about -27%, before counting everything its kit gains from them.
+- **R18** is at +34% with the first branch of its kit and +28% with another one. Against only the stronger of its two peers, that other branch is at +11%. This is the weakest verdict.
+- The two real problems are not fixed yet.
