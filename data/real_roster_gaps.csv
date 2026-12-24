@@ -11,10 +11,10 @@ R09,Mage,-1,no
 R10,Mage,-2,yes
 R11,Mage,7,no
 R12,Ranger,13,no
-R13,Ranger,-3,no
-R14,Ranger,-9,no
-R15,Ranger,29,no
-R16,Ranger,-21,no
+R13,Ranger,-1,no
+R14,Ranger,-7,no
+R15,Ranger,8,no
+R16,Ranger,-19,no
 R17,Support,-6,yes
 R18,Support,22,no
 R19,Support,4,no

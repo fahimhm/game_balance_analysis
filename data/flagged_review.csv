@@ -1,0 +1,7 @@
+unit,role,stat_gap_first_pct,stat_gap_corrected_pct,gap_with_kit_pct,verdict,reason
+R01,Assassin,-23,-23,-35,Real problem,Output is about half that of its peers and no design note explains it
+R15,Ranger,29,8,17,Deliberate,Sturdy but pauses to reload; the first score missed the pause
+R16,Ranger,-21,-19,3,Score is unfair to it,Its attacks hit an area and the score counts one target
+R18,Support,22,22,34,Real problem,Much tougher than its peers and no design note explains it
+R27,Tank,-24,-24,-29,Deliberate,Gives up armor to protect others
+R30,Warrior,-30,-30,53,Deliberate,Weak against one target and strong against groups

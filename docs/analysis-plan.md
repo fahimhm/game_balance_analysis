@@ -73,6 +73,10 @@ The case study ends with a short measurement plan: which events to record, which
 
 **4. A private test on real kits.** Designed before it was run. See below.
 
+**5. A review of the six flagged units.** The verdict rules were written before the review. See the last section.
+
+**6. A correction (2026-12-24).** The first chart ignored one unit's reload pause. Its gap is +8%, not +29%. Three other units in its role moved by 2 points. The real roster now has 5 flagged units of 32 (16%), not 6. The text above and below keeps the old number, because the simulation was tuned to it.
+
 ## How the tools work
 "Stat check" and "kit check" are the stat screen and the kit screen from the method.
 
@@ -183,3 +187,76 @@ The rules check also finds P3, because an effect nobody can remove has no counte
 
 **What changes:** the pair test is no longer presented as an alarm. It is a way to decide which kits a designer reviews first.
 """
+
+## Review of the six flagged units
+**Status: rules written and committed on 2026-12-24, before the review. Results are at the end of this section.**
+
+The stat check flagged six real units, and the case study leaves them open. This review asks: **is each gap a real balance problem?**
+
+| Unit | Role | Gap to role |
+|---|---|---|
+| R01 | Assassin | -23% |
+| R15 | Ranger | +29% |
+| R16 | Ranger | -21% |
+| R18 | Support | +22% |
+| R27 | Tank | -24% |
+| R30 | Warrior | -30% |
+
+**What was known before:** their base stats, which made the chart. None of the six was in the private test.
+
+### Verdict rules
+Ask the questions in this order. The first "yes" decides, so each unit gets exactly one verdict.
+
+| Step | Question | Evidence needed | Verdict |
+|---|---|---|---|
+| 1 | Does the gap close when the kit is counted? | The gap with the kit is 15% or less | **The score is unfair to it** |
+| 2 | Is the gap a trade I chose earlier? | A design note, written before 2026-12-24, names this trade, and it fits the direction of the gap | **Deliberate** |
+| 3 | Neither? | None | **Real problem:** change the stats or the kit |
+
+**How the gap with the kit is measured:**
+- Same formula as the stat check, but damage from skills, healing and shields count as output. Effects that protect the unit count as effective health.
+- Same fight assumptions as the private test: 60 seconds, max level, highest skill levels, no equipment, an area effect hits 2 enemies, a team effect reaches 4 allies.
+- Each unit is compared with the average of two units in its role, counted the same way. These are the two closest to the role median in the stat check. On a tie, the lower code is used.
+
+**What does not count as evidence:**
+- A reason thought of during the review.
+- A general role description, such as "tanks deal little damage".
+- A strength the model can't measure, such as holding enemies in place. It is written next to the verdict, but does not change it.
+
+The 15% limit stays the same, whatever the result.
+
+### What I expect
+| Expectation | I am wrong if |
+|---|---|
+| Most gaps close when the kit is counted | Fewer than 4 of 6 close |
+| At least one unit is a real problem | None is |
+
+### Limits
+- Two comparison units per role is a small base, and their kits are simplified by hand.
+- The person who encodes the kits knows which units were flagged.
+- Claude proposes each verdict with its evidence. I make the final decision. If I overrule the rules, both the rule's verdict and mine are shown.
+- Only the verdict, the gap with the kit and a general reason are published. Kits and names stay private.
+
+### Results
+| Unit | Gap in the first chart | Corrected gap | Gap with the kit | Verdict |
+|---|---|---|---|---|
+| R01 | -23% | -23% | -35% | Real problem |
+| R15 | +29% | +8% | +17% | Deliberate |
+| R16 | -21% | -19% | +3% | The score is unfair to it |
+| R18 | +22% | +22% | +34% | Real problem |
+| R27 | -24% | -24% | -29% | Deliberate |
+| R30 | -30% | -30% | +53% | Deliberate |
+
+Claude proposed the verdicts and I accepted all six.
+
+| Expectation | Result |
+|---|---|
+| Most gaps close when the kit is counted | **Wrong:** 1 of 6 closed |
+| At least one unit is a real problem | Right: 2 of 6 |
+
+**What to keep in mind:**
+- **R15** follows the rules to "deliberate", but the flag itself came from a mistake in the score.
+- **R30** is at +53% only if nobody interrupts its survival skill. Without that skill it is at -3%.
+- **R01** depends on enemy equipment, and the model has none. Against enemies with three items it is still at about -27%, before counting everything its kit gains from them.
+- **R18** is at +34% with the first branch of its kit and +28% with another one. Against only the stronger of its two peers, that other branch is at +11%. This is the weakest verdict.
+- The two real problems are not fixed yet.

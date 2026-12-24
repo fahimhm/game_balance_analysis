@@ -28,7 +28,7 @@ ROLES = {
     "Support": (30, 25, 25, 20),
 }
 SPREAD = 10.0   # higher = units in a role are more alike. Set so the stat screen flags 19% of units,
-                # as on the real roster (6 of 32).
+                # as on the first real roster chart (6 of 32, later corrected to 5).
 
 POOL = {
     "Tank": ["attack_cut", "control", "heal", "damage"],
