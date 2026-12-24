@@ -1,0 +1,4 @@
+test,before_fix,after_fix,untouched,units_per_group
+Pair test,4,4,4,5
+Coverage test,1,0,0,5
+Rules check,3,0,1,5

@@ -1,0 +1,16 @@
+problem,unit,option,decision,average_output,best_5s_output,pair_excess,coverage,failed_rules,kit_flag
+P1,U07,Before,,157.0,223.7,0.153,0.0,,1
+P1,U07,Halve the smaller bonus,rejected,147.5,199.9,0.076,0.0,,0
+P1,U07,Bonuses add instead of multiplying,chosen,150.1,206.5,0.0,0.0,,0
+P2,U22,Before,,200.6,307.6,0.634,0.0,,1
+P2,U22,Make the heal 30% smaller,rejected,176.0,250.9,0.444,0.0,,1
+P2,U22,"Copy each heal once, not twice",chosen,184.3,270.0,0.317,0.0,,1
+P3,U24,Before,,206.3,238.0,0.0,0.85,no counter,1
+P3,U24,"Halve the effect, keep it permanent",rejected,138.0,157.7,0.0,0.85,no counter,1
+P3,U24,"Hold 2 enemies at most, and let it be removed",chosen,131.6,141.6,0.0,0.385,,0
+P4,U18,Before,,176.3,204.5,0.0,0.315,too many objects; no counter,0
+P4,U18,Halve the damage of each object,rejected,154.7,182.9,0.0,0.315,too many objects; no counter,0
+P4,U18,"2 objects at most, and they can be attacked",chosen,154.7,182.9,0.0,0.315,,0
+P5,U03,Before,,96.5,141.1,0.0,0.03,skips the shared limits,0
+P5,U03,Halve its duration,rejected,88.3,119.1,0.0,0.015,skips the shared limits,0
+P5,U03,"Follow the shared limits, same strength",chosen,96.5,141.1,0.0,0.03,,0
