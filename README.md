@@ -5,7 +5,7 @@
 | Report | Question | Answer | Status |
 |---|---|---|---|
 | [1. A clean stat sheet doesn't mean a fair unit](reports/1-stat-check.md) | If the stat sheet looks fine, is the unit fine? | No. It only shows that the base stats are in line. Effects and their limits need their own checks | Done |
-| [2. Second report](reports/2-second-report.md) | At level 10 with no equipment, which of my 33 draft units have a paper combat power more than 10% above or below the median of their role peers? Which should I review for adjustment now, and which must wait for a prototype because the answer depends on assumptions or unusual mechanics? | | Planning |
+| [2. On paper, only one of 33 units clearly needs a review](reports/2-paper-power.md) | At level 10 with no equipment, which units are more than 10% stronger or weaker than their role peers? Which should I review now, and which must wait for a prototype? | Review one now, leave six alone. The other 26 must wait for a prototype, because their answer depends on assumptions or on skills that paper can't price | Done |
 
 > All numbers are design-time models. There is no live player data yet. Simulated rosters are invented, and real units are anonymized.
 

@@ -4,7 +4,7 @@ Written before the analysis, so the results can prove it wrong.
 
 **Project:** an unannounced auto-battler I'm designing.
 **Evidence level:** design-time models. No live player data.
-**Status:** ready. The question, predictions, data rules and method are decided. The full scoring, with skills, has not started.
+**Status:** done. The results are in [report 2](../reports/2-paper-power.md). Everything below is unchanged since before the scoring. Later changes are listed [in the report](../reports/2-paper-power.md#what-i-changed-after-seeing-the-results).
 
 ## Question
 At level 10 with no equipment, which of my 33 draft units have a paper combat power more than 10% above or below the median of their role peers? Which should I review for adjustment now, and which must wait for a prototype because the answer depends on assumptions or unusual mechanics?
